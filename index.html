@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <title>Lab 3 — Box Model & Layouts</title>
+ <style>
+  * {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+  }
+
+  body {
+   font-family: Monospace, sans-serif;
+   background-color: #4c1c68; 
+   color: #9a7bb8;
+   line-height: 1.7;
+   padding: 40px 20px;
+  }
+
+  .container {
+   max-width: 900px;
+   margin: 0 auto;
+  }
+
+  .header {
+   background: #d2abec;
+   border: 1px solid #f5ebfa; 
+   padding: 32px 20px;
+   margin-bottom: 30px;
+   border-radius: 16px;
+   text-align: center;
+   backdrop-filter: blur(8px);
+  }
+
+  .header h1 {
+   font-size: 2rem;
+   letter-spacing: 2px;
+   color: #9b68c5;
+   font-weight: 700;
+   text-transform: uppercase;
+  }
+
+  .highlight {
+   color: #a037c0;
+   font-weight: 600;
+   background: rgb(207, 117, 243);
+   padding: 2px 6px;
+   border-radius: 4px;
+  }
+
+  .main-area {
+   display: flex;
+   flex-direction: column;
+   gap: 30px;
+  }
+
+  .content {
+   background: #8d7ea1;
+   border: 1px solid #936ea8;
+   padding: 36px;
+   border-radius: 16px;
+   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .profile-card {
+   display: flex;
+   gap: 24px;
+   align-items: center;
+   background: #dfd9e0;
+   border: 1px solid #d0bee7;
+   padding: 28px;
+   margin-bottom: 30px;
+   border-radius: 16px;
+   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .avatar {
+   width: 110px;
+   height: 110px;
+   border-radius: 50%;
+   object-fit: cover;
+   border: 3px solid #7737c0;
+   box-shadow: 0 0 15px rgba(154, 123, 184, 0.3);
+   flex-shrink: 0;
+  }
+
+  .profile-info h2 {
+   color: #342b3e;
+   font-size: 1.4rem;
+   margin-bottom: 6px;
+  }
+
+  .tagline {
+   font-size: 0.95rem;
+   color: #6b2fa8;
+   margin-bottom: 10px;
+   font-weight: 500;
+  }
+
+  .bio {
+   font-size: 0.9rem;
+   color: #9c52e0;
+  }
+
+  .description h3 {
+   color: #44324a;
+   font-size: 1.2rem;
+   margin-bottom: 12px;
+  }
+
+  .description p {
+   color: #361e79;
+  }
+
+  .quick-links-bar {
+   background: #dbceeb;
+   border: 1px solid #dccbe8;
+   padding: 20px 30px;
+   border-radius: 16px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   flex-wrap: wrap;
+   gap: 15px;
+  }
+
+  .quick-links-bar h3 {
+   font-size: 1.05rem;
+   color: #37324a;
+  }
+
+  .quick-links-bar ul {
+   list-style-type: none;
+   display: flex;
+   gap: 24px;
+  }
+
+  .quick-links-bar a {
+   color: #5f2da0; 
+   text-decoration: none;
+   font-weight: 600;
+   transition: all 0.2s ease;
+  }
+
+  .quick-links-bar a:hover {
+   text-decoration: underline;
+   color: #562d6e;
+  }
+
+  .footer {
+   margin-top: 30px;
+   background: #fcfaff;
+   border: 1px solid #d5cbe8;
+   padding: 18px;
+   border-radius: 12px;
+   text-align: center;
+   font-size: 0.85rem;
+   color: #635470;
+  }
+
+  @media (max-width: 600px) {
+   .profile-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 12px;
+   }
+
+   .quick-links-bar {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+   }
+
+   .quick-links-bar ul {
+    justify-content: center;
+    gap: 15px;
+   }
+  }
+ </style>
+</head>
+<body>
+ <div class="container">
+  <header class="header">
+   <h1>IT Portfolio <span class="highlight">Lab 3</span></h1>
+  </header>
+
+  <main class="main-area">
+   <section class="content">
+    <div class="profile-card">
+     <img 
+      src="profile.jpg" 
+      alt="Anica Parrocha" 
+      class="avatar" 
+      onerror="if(!this.dataset.s){this.dataset.s=1;this.src='profile.jpg.jpg';}else if(this.dataset.s==1){this.dataset.s=2;this.src='assets/profile.jpg';}else if(this.dataset.s==2){this.dataset.s=3;this.src='assets/profile.jpg.jpg';}" 
+     />
+     <div class="profile-info">
+      <h2>Anica Parrocha</h2>
+      <p class="tagline"><span class="highlight">Web Developer</span> & BSIT Student</p>
+      <p class="bio">
+       Anica is a first-year BSIT student learning how to structure clean, 
+       accessible, and responsive webpages using HTML5 and CSS3.
+      </p>
+     </div>
+    </div>
+
+    <article class="description">
+     <h3>About this lab</h3>
+     <p>
+      This laboratory activity demonstrates how the CSS Box Model controls 
+      spacing and structure on a webpage through content, padding, borders, 
+      and margins. It also applies Flexbox and media queries so the layout 
+      automatically adapts across desktop and mobile screen sizes.
+     </p>
+    </article>
+   </section>
+
+   <section class="quick-links-bar">
+    <h3>Quick Links</h3>
+    <ul>
+     <li><a href="HTML_Lists_and_Tables_Learning_Module.docx" target="_blank">Module 8</a></li>
+     <li><a href="HTML_Internet_Forms_and_Multimedia_.pptx" target="_blank">Module 9</a></li>
+     <li><a href="Week 17-18 CSS.pptx" target="_blank">Module 10</a></li>
+    </ul>
+   </section>
+  </main>
+
+  <footer class="footer">
+   <p>&copy; 2026 — CSIT Lab</p>
+  </footer>
+ </div>
+</body>
+</html>
